@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Кофейня «Пенка»">
+  <title>Кофейня «Пенка»</title>
+  <rect width="64" height="64" rx="14" fill="#2A1A12"/>
+  <path d="M24 10c-3 4 3 6 0 10M32 8c-3 5 3 7 0 12M40 10c-3 4 3 6 0 10" fill="none" stroke="#E8A15A" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M14 26h32v8c0 9-7 16-16 16s-16-7-16-16z" fill="#F4EBDD"/>
+  <path d="M46 29h3a6 6 0 0 1 0 12h-4" fill="none" stroke="#F4EBDD" stroke-width="3.4"/>
+  <ellipse cx="30" cy="27" rx="15" ry="3.2" fill="#E8A15A"/>
+  <rect x="12" y="52" width="36" height="3.4" rx="1.7" fill="#F4EBDD" opacity=".55"/>
+</svg>
