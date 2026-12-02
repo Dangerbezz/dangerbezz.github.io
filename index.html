@@ -145,7 +145,7 @@ img { display: block; max-width: 100%; }
 .is-desk .bar, .is-desk .base { display: flex; }
 .is-desk .island, .is-desk .key { display: none; }
 .loader { position: absolute; inset: 0; display: grid; place-items: center; background: #fff; transition: opacity .3s; z-index: 2; }
-.loader i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #DDE3E7; border-top-color: #1F3A4D; animation: spin .8s linear infinite; }
+.loader i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #DDE3E7; border-top-color: #0D2E57; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .loader.off { opacity: 0; pointer-events: none; }
 
@@ -289,19 +289,19 @@ img { display: block; max-width: 100%; }
             </div></div>
           <div><h3>Цвета</h3>
             <div class="sw" id="sw" role="group" aria-label="Готовые сочетания цветов">
-              <button type="button" style="--b:#1F3A4D;--a:#F2B705" data-b="#1F3A4D" data-a="#F2B705" aria-label="Синий с жёлтым" aria-pressed="true"></button>
+              <button type="button" style="--b:#0D2E57;--a:#E3241B" data-b="#0D2E57" data-a="#E3241B" aria-label="Синий с красным" aria-pressed="true"></button>
+              <button type="button" style="--b:#1F3A4D;--a:#F2B705" data-b="#1F3A4D" data-a="#F2B705" aria-label="Синий с жёлтым" aria-pressed="false"></button>
               <button type="button" style="--b:#1C1C1E;--a:#E63B2E" data-b="#1C1C1E" data-a="#E63B2E" aria-label="Чёрный с красным" aria-pressed="false"></button>
               <button type="button" style="--b:#0F3B2E;--a:#7BD34B" data-b="#0F3B2E" data-a="#7BD34B" aria-label="Зелёный" aria-pressed="false"></button>
               <button type="button" style="--b:#12305E;--a:#3AA0FF" data-b="#12305E" data-a="#3AA0FF" aria-label="Синий с голубым" aria-pressed="false"></button>
               <button type="button" style="--b:#2A2A2A;--a:#FF7A00" data-b="#2A2A2A" data-a="#FF7A00" aria-label="Графит с оранжевым" aria-pressed="false"></button>
               <button type="button" style="--b:#4A1414;--a:#F5C542" data-b="#4A1414" data-a="#F5C542" aria-label="Бордовый с золотым" aria-pressed="false"></button>
               <button type="button" style="--b:#23313A;--a:#22C3A6" data-b="#23313A" data-a="#22C3A6" aria-label="Асфальт с бирюзой" aria-pressed="false"></button>
-              <button type="button" style="--b:#3B2A1A;--a:#E8A33D" data-b="#3B2A1A" data-a="#E8A33D" aria-label="Коричневый с медным" aria-pressed="false"></button>
             </div></div>
           <div><h3>Или свои</h3>
             <div class="own">
-              <label>Основной <input type="color" id="cb" value="#1F3A4D"></label>
-              <label>Кнопки <input type="color" id="ca" value="#F2B705"></label>
+              <label>Основной <input type="color" id="cb" value="#0D2E57"></label>
+              <label>Кнопки <input type="color" id="ca" value="#E3241B"></label>
             </div></div>
           <a class="btn btn--accent" id="openT" href="standard/" target="_blank" rel="noopener">Открыть во весь экран<svg aria-hidden="true"><use href="#arr"/></svg></a>
           <p class="hint">На вашем сайте будут ваши цвета, логотип, фото и тексты. Здесь — пример на вымышленном сервисе «Ключ».</p>
@@ -456,7 +456,7 @@ img { display: block; max-width: 100%; }
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var frame = $('frame'), dev = $('device'), screen = $('screen'), loader = $('loader'), open = $('openT'), cb = $('cb'), ca = $('ca');
-  var st = { t: 'standard', d: 'phone', b: '#1F3A4D', a: '#F2B705' };
+  var st = { t: 'standard', d: 'phone', b: '#0D2E57', a: '#E3241B' };
   function rgb(h) { h = h.replace('#', ''); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
   function mix(h, k) { return '#' + rgb(h).map(function (v) { v = Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k); v = Math.max(0, Math.min(255, v)); return ('0' + v.toString(16)).slice(-2); }).join(''); }
   function lum(h) { var c = rgb(h).map(function (v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }

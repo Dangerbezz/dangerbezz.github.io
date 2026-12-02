@@ -3,18 +3,19 @@
    Чтобы перекрасить сайт, поменяйте --brand и --accent.
    ===================================================================== */
 :root {
-  --brand: #1F3A4D;        /* основной цвет: шапка, тёмные блоки */
-  --brand-deep: #152A38;   /* темнее основного: подвал */
-  --accent: #F2B705;       /* акцент: кнопки записи, табличка */
-  --accent-ink: #1B2730;   /* текст на акцентном цвете */
+  --brand: #0D2E57;        /* основной цвет: шапка, тёмные блоки */
+  --brand-deep: #081F3D;   /* темнее основного: подвал */
+  --accent: #E3241B;       /* акцент: кнопки записи, табличка */
+  --accent-ink: #FFFFFF;   /* текст на акцентном цвете */
+  --accent-text: color-mix(in srgb, var(--accent) 62%, #fff); /* акцент для текста на тёмном фоне */
 
-  --paper: #EEF2F4;        /* светлый фон секций */
+  --paper: #EEF3F9;        /* светлый фон секций */
   --surface: #FFFFFF;
-  --text: #1B2730;
-  --muted: #4F5E68;
-  --line: #C9D3D9;
+  --text: #0F1D2E;
+  --muted: #4A5970;
+  --line: #C8D3E2;
   --on-brand: #FFFFFF;
-  --on-brand-muted: #C3D1DA;
+  --on-brand-muted: #BFD0E6;
   --ok: #1E7A46;
   --err: #B3261E;
   --wa: #0E7A41;
@@ -68,7 +69,7 @@ code { overflow-wrap: anywhere; }
 .btn--big { min-height: 56px; padding: .9rem 1.6rem; font-size: 1.125rem; }
 .btn--wide { width: 100%; }
 .btn--accent { background: var(--accent); color: var(--accent-ink); }
-.btn--accent:hover { background: #FFC81F; }
+.btn--accent:hover { background: #F23A30; }
 .btn--call { background: var(--brand); color: var(--on-brand); }
 .btn--call:hover { background: var(--brand-deep); }
 .btn--ghost { border-color: var(--on-brand); color: var(--on-brand); background: transparent; }
@@ -83,11 +84,11 @@ code { overflow-wrap: anywhere; }
 .top { position: sticky; top: 0; z-index: 50; background: var(--brand); color: var(--on-brand); }
 .top__row { display: flex; align-items: center; gap: .75rem; min-height: 64px; }
 .logo { display: flex; align-items: center; gap: .55rem; color: var(--on-brand); text-decoration: none; margin-right: auto; min-height: var(--tap); }
-.logo__mark { width: 34px; height: 34px; color: var(--accent); }
+.logo__mark { width: 34px; height: 34px; color: var(--accent-text); }
 .logo__text { font: 700 1.6rem/1 var(--font-head); }
 .logo__text small { display: block; white-space: nowrap; font: 400 .8rem/1.2 var(--font-body); color: var(--on-brand-muted); letter-spacing: 0; }
 .top__call { background: var(--accent); color: var(--accent-ink); padding: .6rem 1rem; }
-.top__call:hover { background: #FFC81F; }
+.top__call:hover { background: #F23A30; }
 .top__call-num { display: none; }
 .nav { display: none; }
 .nav ul { list-style: none; margin: 0; padding: 0; }
@@ -126,7 +127,7 @@ code { overflow-wrap: anywhere; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 1.25rem; }
 .hero__actions .btn { flex: 1 1 12rem; }
 .hero__road { color: var(--on-brand-muted); margin: 0; }
-.hero__road a { color: var(--accent); font-weight: 700; }
+.hero__road a { color: var(--accent-text); font-weight: 700; }
 
 .status { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; margin-bottom: 1.25rem; padding: .35rem .75rem; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; font-size: 1rem; }
 .status__dot { width: .65rem; height: .65rem; border-radius: 50%; background: var(--on-brand-muted); }
@@ -135,11 +136,11 @@ code { overflow-wrap: anywhere; }
 
 /* Табличка: жёлтая «шильда» с главным */
 .plate { background: var(--accent); color: var(--accent-ink); border-radius: var(--radius); padding: 1.5rem 1.25rem; position: relative; align-self: start;
-  background-image: radial-gradient(circle at 14px 14px, rgba(27,39,48,.35) 3px, transparent 4px), radial-gradient(circle at calc(100% - 14px) 14px, rgba(27,39,48,.35) 3px, transparent 4px), radial-gradient(circle at 14px calc(100% - 14px), rgba(27,39,48,.35) 3px, transparent 4px), radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), rgba(27,39,48,.35) 3px, transparent 4px); }
+  background-image: radial-gradient(circle at 14px 14px, color-mix(in srgb, var(--accent-ink) 35%, transparent) 3px, transparent 4px), radial-gradient(circle at calc(100% - 14px) 14px, color-mix(in srgb, var(--accent-ink) 35%, transparent) 3px, transparent 4px), radial-gradient(circle at 14px calc(100% - 14px), color-mix(in srgb, var(--accent-ink) 35%, transparent) 3px, transparent 4px), radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), color-mix(in srgb, var(--accent-ink) 35%, transparent) 3px, transparent 4px); }
 .plate a { color: var(--accent-ink); font-weight: 700; }
-.plate .muted { color: #3D4A1F; color: rgba(27,39,48,.78); }
+.plate .muted { color: var(--accent-ink); }
 .plate__list { margin: 0 0 1.25rem; display: grid; gap: .9rem; }
-.plate__list div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; border-bottom: 2px solid rgba(27,39,48,.18); padding-bottom: .9rem; }
+.plate__list div { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; border-bottom: 2px solid color-mix(in srgb, var(--accent-ink) 18%, transparent); padding-bottom: .9rem; }
 .plate__list dt { font-weight: 700; font-size: 1rem; }
 .plate__list dd { margin: 0; }
 .plate__nums { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
@@ -212,7 +213,7 @@ code { overflow-wrap: anywhere; }
 .about__photos { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
 .ph { margin: 0; }
 .ph--tall { grid-column: 1 / -1; }
-.ph__box { aspect-ratio: 4 / 3; border: 2px dashed var(--muted); border-radius: var(--radius); display: grid; place-content: center; justify-items: center; gap: .4rem; padding: 1rem; text-align: center; color: var(--muted); background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(31,58,77,.05) 14px 28px); font-size: 1rem; }
+.ph__box { aspect-ratio: 4 / 3; border: 2px dashed var(--muted); border-radius: var(--radius); display: grid; place-content: center; justify-items: center; gap: .4rem; padding: 1rem; text-align: center; color: var(--muted); background: repeating-linear-gradient(135deg, transparent 0 14px, rgba(13,46,87,.05) 14px 28px); font-size: 1rem; }
 .ph__box svg { width: 40px; height: 40px; }
 .ph__box code { font-size: .85rem; }
 @media (min-width: 900px) { .about { grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: start; } }

@@ -81,7 +81,7 @@
 .tile__price { display: inline-block; background: var(--accent); color: var(--accent-ink); font: 800 1.15rem/1 var(--font-head); padding: .4rem .6rem; border-radius: 4px; margin-bottom: .7rem; letter-spacing: .01em; }
 .tile h3 { font: 800 1.6rem/1.02 var(--font-head); margin: 0 0 .4rem; color: #fff; }
 .tile p { margin: 0; font-size: .98rem; line-height: 1.4; color: rgba(255,255,255,.86); }
-.tile__more { display: inline-flex; align-items: center; gap: .4rem; margin-top: .8rem; font-weight: 600; font-size: .98rem; color: var(--accent); }
+.tile__more { display: inline-flex; align-items: center; gap: .4rem; margin-top: .8rem; font-weight: 600; font-size: .98rem; color: var(--accent-text); }
 .tile__more::after { content: "→"; transition: transform .25s; }
 .tile::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--accent); transition: width .45s cubic-bezier(.2,.8,.2,1); }
 .tile:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -24px color-mix(in srgb, var(--brand-deep) 70%, transparent); }
@@ -104,7 +104,7 @@
 .offer:hover .offer__img img { transform: scale(1.06); }
 .offer--yellow { background: var(--accent); color: var(--accent-ink); }
 .offer--navy { background: var(--brand); color: var(--on-brand); }
-.offer--navy .offer__sum { color: var(--accent); }
+.offer--navy .offer__sum { color: var(--accent-text); }
 .offer--navy p { color: var(--on-brand-muted); }
 .offer--light { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
 .offer--light p { color: var(--muted); }
