@@ -333,7 +333,7 @@ document.documentElement.classList.add('js');
     } else if (rule === 'phone' && v && phoneDigits(v).length !== 11) {
       msg = 'В номере не хватает цифр. Нужно 11: +7 и ещё 10.';
     } else if (rule === 'name' && v && !/^[A-Za-zА-Яа-яЁё\s\-.']{1,60}$/.test(v)) {
-      msg = 'В имени — только буквы.';
+      msg = 'В имени можно только буквы.';
     } else if (rule === 'photos' && el.files && el.files.length) {
       if (el.files.length > SITE.maxPhotos) msg = 'Можно до ' + SITE.maxPhotos + ' фото. Выберите заново.';
       for (var i = 0; i < el.files.length && !msg; i++) {
@@ -411,7 +411,7 @@ document.documentElement.classList.add('js');
       '<a class="btn btn--wa" href="' + wa + '" target="_blank" rel="noopener">Отправить в WhatsApp</a>' +
       '<a class="btn btn--tg" href="' + tg + '" target="_blank" rel="noopener" data-copy-tg>Написать в Telegram</a>' +
       '</div>' +
-      '<p class="muted" style="margin:.75rem 0 0">Для Telegram текст заявки скопируется сам — вставьте его в чат.</p>' +
+      '<p class="muted" style="margin:.75rem 0 0">Для Telegram текст заявки скопируется сам, вставьте его в чат.</p>' +
       '<pre>' + escapeHtml(text) + '</pre>';
   }
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -487,7 +487,7 @@ document.documentElement.classList.add('js');
     box.setAttribute('role', 'status');
     box.setAttribute('tabindex', '-1');
     box.innerHTML = '<h3>' + escapeHtml(name) + 'аявка принята</h3>' +
-      '<p>Перезвоним ' + escapeHtml(callbackText()) + '. Если срочно — звоните сами: <a href="tel:' + SITE.phone + '">' + SITE.phoneHuman + '</a>.</p>';
+      '<p>Перезвоним ' + escapeHtml(callbackText()) + '. Если срочно, звоните сами: <a href="tel:' + SITE.phone + '">' + SITE.phoneHuman + '</a>.</p>';
     form.dispatchEvent(new CustomEvent('site:sent'));
     form.replaceWith(box);
     box.focus();

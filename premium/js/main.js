@@ -44,13 +44,13 @@ const CALC = {
     { id: 'van',   name: 'Минивэн, коммерческий до 3,5 т', example: 'Газель, Транзит',    k: 1.6 }
   ],
   services: [
-    { id: 'diagnostika',  name: 'Компьютерная диагностика',     base: 1200, spread: 1.5, unit: '',          note: 'Сложные случаи с проводкой — дороже.' },
-    { id: 'to',           name: 'ТО: масло и фильтры (работа)', base: 900,  spread: 1.6, unit: '',          note: 'Масло и фильтры — отдельно, можно свои.' },
+    { id: 'diagnostika',  name: 'Компьютерная диагностика',     base: 1200, spread: 1.5, unit: '',          note: 'Сложные случаи с проводкой стоят дороже.' },
+    { id: 'to',           name: 'ТО: масло и фильтры (работа)', base: 900,  spread: 1.6, unit: '',          note: 'Масло и фильтры отдельно, можно свои.' },
     { id: 'hodovaya',     name: 'Осмотр ходовой',               base: 500,  spread: 1.0, unit: '',          note: 'Бесплатно, если ремонт делаете у нас.' },
-    { id: 'shinomontazh', name: 'Шиномонтаж, комплект',         base: 2400, spread: 1.5, unit: '',          note: 'R17 и больше, низкий профиль — ближе к верхней границе.' },
-    { id: 'kuzov',        name: 'Покраска элемента',            base: 7000, spread: 1.6, unit: 'элементов', note: 'Точная цена — после осмотра кузова.' },
+    { id: 'shinomontazh', name: 'Шиномонтаж, комплект',         base: 2400, spread: 1.5, unit: '',          note: 'R17 и больше, низкий профиль ближе к верхней границе.' },
+    { id: 'kuzov',        name: 'Покраска элемента',            base: 7000, spread: 1.6, unit: 'элементов', note: 'Точную цену скажем после осмотра кузова.' },
     { id: 'elektrika',    name: 'Поиск неисправности электрики', base: 1500, spread: 2.0, unit: '',          note: 'Ремонт после поиска считаем отдельно.' },
-    { id: 'kondicioner',  name: 'Заправка кондиционера',        base: 2500, spread: 1.4, unit: '',          note: 'Если есть утечка — сначала скажем, где.' }
+    { id: 'kondicioner',  name: 'Заправка кондиционера',        base: 2500, spread: 1.4, unit: '',          note: 'Если есть утечка, сначала скажем, где.' }
   ]
 };
 
@@ -308,7 +308,7 @@ document.documentElement.classList.add('js');
   function initBeforeAfter() {
     document.querySelectorAll('[data-ba]').forEach(function (box) {
       var r = box.querySelector('input[type="range"]');
-      function set() { box.style.setProperty('--pos', r.value + '%'); r.setAttribute('aria-valuetext', r.value < 15 ? 'показано «после»' : r.value > 85 ? 'показано «до»' : 'до — слева, после — справа'); }
+      function set() { box.style.setProperty('--pos', r.value + '%'); r.setAttribute('aria-valuetext', r.value < 15 ? 'показано «после»' : r.value > 85 ? 'показано «до»' : 'до слева, после справа'); }
       r.addEventListener('input', set); set();
     });
   }
@@ -352,8 +352,8 @@ document.documentElement.classList.add('js');
       qtyWrap.hidden = !s.unit;
       var n = s.unit ? Math.max(1, Math.min(10, parseInt(qty.value, 10) || 1)) : 1;
       var lo = round100(s.base * c.k * n), hi = round100(lo * s.spread);
-      out.textContent = hi > lo ? rub(lo) + ' — ' + rub(hi) : rub(lo);
-      outNote.textContent = s.note + ' Итог — после диагностики, до начала работ.';
+      out.textContent = hi > lo ? rub(lo) + ' – ' + rub(hi) : rub(lo);
+      outNote.textContent = s.note + ' Итог скажем после диагностики, до начала работ.';
       var svcName = (document.querySelector('[data-svc-map="' + s.id + '"]') || {}).textContent || s.name;
       book.href = 'zapis.html?service=' + encodeURIComponent(svcName) + '&class=' + c.id + '&estimate=' + encodeURIComponent(out.textContent);
     }
@@ -617,7 +617,7 @@ document.documentElement.classList.add('js');
     } else if (rule === 'phone' && v && phoneDigits(v).length !== 11) {
       msg = 'В номере не хватает цифр. Нужно 11: +7 и ещё 10.';
     } else if (rule === 'name' && v && !/^[A-Za-zА-Яа-яЁё\s\-.']{1,60}$/.test(v)) {
-      msg = 'В имени — только буквы.';
+      msg = 'В имени можно только буквы.';
     } else if (rule === 'photos' && el.files && el.files.length) {
       if (el.files.length > SITE.maxPhotos) msg = 'Можно до ' + SITE.maxPhotos + ' фото. Выберите заново.';
       for (var i = 0; i < el.files.length && !msg; i++) {
@@ -695,7 +695,7 @@ document.documentElement.classList.add('js');
       '<a class="btn btn--wa" href="' + wa + '" target="_blank" rel="noopener">Отправить в WhatsApp</a>' +
       '<a class="btn btn--tg" href="' + tg + '" target="_blank" rel="noopener" data-copy-tg>Написать в Telegram</a>' +
       '</div>' +
-      '<p class="muted" style="margin:.75rem 0 0">Для Telegram текст заявки скопируется сам — вставьте его в чат.</p>' +
+      '<p class="muted" style="margin:.75rem 0 0">Для Telegram текст заявки скопируется сам, вставьте его в чат.</p>' +
       '<pre>' + escapeHtml(text) + '</pre>';
   }
   function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -771,7 +771,7 @@ document.documentElement.classList.add('js');
     box.setAttribute('role', 'status');
     box.setAttribute('tabindex', '-1');
     box.innerHTML = '<h3>' + escapeHtml(name) + 'аявка принята</h3>' +
-      '<p>Перезвоним ' + escapeHtml(callbackText()) + '. Если срочно — звоните сами: <a href="tel:' + SITE.phone + '">' + SITE.phoneHuman + '</a>.</p>';
+      '<p>Перезвоним ' + escapeHtml(callbackText()) + '. Если срочно, звоните сами: <a href="tel:' + SITE.phone + '">' + SITE.phoneHuman + '</a>.</p>';
     form.dispatchEvent(new CustomEvent('site:sent'));
     form.replaceWith(box);
     box.focus();
